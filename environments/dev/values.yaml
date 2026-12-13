@@ -1,5 +1,5 @@
 image:
-  tag: task3
+  tag: task5
 
 app:
-  readinessPath: /health
+  readinessPath: /ready
