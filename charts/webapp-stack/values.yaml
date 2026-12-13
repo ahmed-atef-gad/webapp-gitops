@@ -1,0 +1,48 @@
+replicaCount: 2
+
+image:
+  repository: webapp-api
+  tag: task3
+  pullPolicy: IfNotPresent
+
+mysql:
+  image:
+    repository: webapp-mysql
+    tag: task3
+    pullPolicy: IfNotPresent
+
+  write:
+    replicaCount: 1
+
+  read:
+    replicaCount: 2
+
+storage:
+  size: 2Gi
+  storageClassName: manual
+  accessMode: ReadWriteOnce
+  hostPath: /data/webapp-mysql
+  nodeName: minikube-m02
+
+database:
+  name: webapp
+  user: webapp
+  password: webapp123
+  rootPassword: rootpass123
+  replicationUser: repl
+  replicationPassword: repl123
+
+app:
+  title: "WebApp Kubernetes Task 3"
+  environment: production
+  port: 8000
+  readinessPath: /health
+  pdb:
+    minAvailable: 1
+
+service:
+  type: ClusterIP
+  port: 80
+
+mysqlService:
+  port: 3306

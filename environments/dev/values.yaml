@@ -1,0 +1,5 @@
+image:
+  tag: task3
+
+app:
+  readinessPath: /health
